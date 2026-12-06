@@ -1,0 +1,22 @@
+name: Compilar bs2faith.asi
+on:
+  workflow_dispatch:
+  push:
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compilar
+        run: cargo build --release -p bs2_faith
+      - name: Preparar archivos
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item target/release/bs2_faith.dll out/bs2faith.asi
+          Copy-Item crates/bs2_faith/bs2faith.ini out/bs2faith.ini
+          Copy-Item crates/bs2_faith/GUIA.md out/GUIA.md
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bs2faith
+          path: out/
