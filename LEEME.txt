@@ -1,0 +1,7 @@
+1) Crea un repositorio nuevo en github.com (boton "New", ponele cualquier nombre, privado esta bien).
+2) "uploading an existing file": arrastra TODO el contenido de esta carpeta (incluida la carpeta .github).
+   Si .github no se subio, en "Add file > Create new file" escribi  .github/workflows/build.yml
+   y pega el contenido del build.yml de este zip.
+3) Pestana "Actions": cuando termine el trabajo "Compilar bs2faith.asi" (unos 3-5 min), entra y
+   baja el artefacto "bs2faith" (abajo de todo). Adentro estan bs2faith.asi, bs2faith.ini y la guia.
+4) Si sale en rojo, copia el error y pegamelo.
